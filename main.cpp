@@ -1,9 +1,11 @@
 #include <iostream>
 #include <math.h>
+#include <time.h>
 
 using namespace std;
 
 int main() {
+    srand(time(0));
 
     float larg = 300;
     float alt = 100;
@@ -16,7 +18,7 @@ int main() {
 
     float x = 0, y = 0, z = 0;
 
-    string intersezione;
+    float colore = 0;
 
     bool stop = false;
     for (py = 0; py < alt; py++) {
@@ -29,37 +31,52 @@ int main() {
                 y = rr * sin(thi) * cos(pheta);
                 x = rr * sin(thi) * sin(pheta);
                 z = rr * cos(thi);
-                intersezione = " ";
+                colore = 0;
                  if ( ((x-6)*(x-6)) + ((y-38)*(y-38)) + ((z+15)*(z+15)) <20) {
-                     intersezione = "#";
+                     colore = 9;
                      break;
                  }
                  if ( ((x+7)*(x+7)) + ((y-44)*(y-44)) + ((z+12)*(z+12)) <50) {
-                     intersezione = "#";
+                     colore = 9;
                      break;
                  }
                 if (20<z) {
-                    intersezione = ":";
+                    colore = 6;
                     break;
                 }
                 if (z<-20) {
-                    intersezione = ":";
+                    colore = 6;
                     break;
                 }
                 if (60<y) {
-                    intersezione = ".";
+                    colore = 6;
                     break;
                 }
                 if (20<x) {
-                    intersezione = "+";
+                    colore = 8;
                     break;
                 }
                 if (x<-20) {
-                    intersezione = "+";
+                    colore = 8;
                     break;
                 }
             }
-            cout << intersezione;
+
+            if (rr>20) colore-=((rr-20)/10);
+
+            if (rand()%1000<=(colore-floor(colore))*1000) colore = floor(colore)+1; else colore = floor(colore);
+
+            if (colore <= 0) cout << " ";
+            if (colore == 1) cout << ".";
+            if (colore == 2) cout << ":";
+            if (colore == 3) cout << "-";
+            if (colore == 4) cout << "+";
+            if (colore == 5) cout << "=";
+            if (colore == 6) cout << "*";
+            if (colore == 7) cout << "#";
+            if (colore == 8) cout << "%";
+            if (colore >= 9) cout << "@";
+
         }
         cout << endl;
     }
